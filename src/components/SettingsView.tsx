@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Smartphone, Apple, ShieldCheck, RefreshCw, Bitcoin, Copy, Check } from "lucide-react";
+import { CheckCircle, Smartphone, Apple, ShieldCheck, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { CurrencyConverter } from "@/components/CurrencyConverter";
 import { SyncStatusDetails } from "@/components/NetworkStatus";
@@ -13,9 +13,6 @@ export function SettingsView() {
 		platform: localStorage.getItem('purchase_platform') || 'unknown',
 		date: localStorage.getItem('purchase_date') || new Date().toLocaleDateString(),
 	});
-	const [copied, setCopied] = useState(false);
-
-	const bitcoinAddress = "bc1qazhtq0xh99jdpmm9pr67pngxh40zt75gnxeslz";
 
 	const handleRestorePurchase = () => {
 		// In production, this would verify the purchase with App Store/Google Play
@@ -24,16 +21,6 @@ export function SettingsView() {
 			alert('✓ Purchase verified successfully!');
 		} else {
 			alert('No previous purchase found. Please purchase the app first.');
-		}
-	};
-
-	const handleCopyBitcoinAddress = async () => {
-		try {
-			await navigator.clipboard.writeText(bitcoinAddress);
-			setCopied(true);
-			setTimeout(() => setCopied(false), 2000);
-		} catch (err) {
-			console.error('Failed to copy:', err);
 		}
 	};
 
@@ -160,45 +147,6 @@ export function SettingsView() {
 			{/* Currency Converter */}
 			<CurrencyConverter />
 
-			{/* Bitcoin Donations */}
-			<Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50">
-				<CardHeader>
-					<div className="flex items-center gap-2">
-						<div className="bg-gradient-to-br from-orange-500 to-amber-600 p-2 rounded-lg">
-							<Bitcoin className="h-5 w-5 text-white" />
-						</div>
-						<div>
-							<CardTitle>Support Development</CardTitle>
-							<CardDescription>Bitcoin donations are appreciated</CardDescription>
-						</div>
-					</div>
-				</CardHeader>
-				<CardContent className="space-y-4">
-					<div className="p-4 bg-white rounded-lg border border-orange-200">
-						<p className="text-xs font-medium text-slate-600 mb-2">Bitcoin Address</p>
-						<div className="flex items-center gap-2 p-3 bg-slate-50 rounded-lg border border-slate-200">
-							<code className="text-sm font-mono text-slate-900 flex-1 break-all">
-								{bitcoinAddress}
-							</code>
-							<Button
-								size="sm"
-								variant="outline"
-								onClick={handleCopyBitcoinAddress}
-								className="flex-shrink-0"
-							>
-								{copied ? (
-									<Check className="h-4 w-4 text-emerald-500" />
-								) : (
-									<Copy className="h-4 w-4" />
-								)}
-							</Button>
-						</div>
-					</div>
-					<p className="text-xs text-slate-600 text-center">
-						Your donations help us continue improving this app. Thank you for your support!
-					</p>
-				</CardContent>
-			</Card>
 
 			{/* App Information */}
 			<Card>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/ai-accountant-/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
     <meta name="theme-color" content="#10b981" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,21 +11,20 @@
       name="description"
       content="AI-powered personal accountant supporting 50+ languages and 100+ currencies. Track finances, calculate taxes worldwide, and manage your money with intelligent insights. Card payments processed securely by Stripe."
     />
-    <link rel="apple-touch-icon" href="/ai-accountant-/creao_icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/ai-accountant-/manifest.json" />
+    <link rel="apple-touch-icon" href="creao_icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
     <title>AI Accountant - $20/month - Global Financial Assistant</title>
     <script type="module" crossorigin src="/ai-accountant-/assets/index-BYUn-gsA.js"></script>
     <link rel="stylesheet" crossorigin href="/ai-accountant-/assets/index-DItso9q-.css">
   </head>
   <body>
     <div id="app"></div>
-    <script defer src="/creao-runtime/index.js?t=1764659053&v=f9457b40cf9d64c4328a6ae3894858acfef3e9f2"></script>
 
     <!-- PWA Service Worker -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
+          navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, { scope: './' })
             .then(reg => console.log('Service Worker registered:', reg.scope))
             .catch(err => console.error('Service Worker registration failed:', err));
         });

@@ -12,7 +12,7 @@ import { ReportsView } from "@/components/ReportsView";
 import { RemindersView } from "@/components/RemindersView";
 import { SettingsView } from "@/components/SettingsView";
 import { InvoicesView } from "@/components/InvoicesView";
-import { PricingPaywall } from "@/components/PricingPaywall";
+import { LandingPage } from "@/components/LandingPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -40,6 +40,13 @@ function App() {
 	// Check purchase status on mount
 	useEffect(() => {
 		const checkPurchaseStatus = () => {
+			const params = new URLSearchParams(window.location.search);
+			if (params.get('paid') === '1') {
+				localStorage.setItem('app_purchased', 'true');
+				localStorage.setItem('purchase_platform', 'stripe');
+				localStorage.setItem('purchase_date', new Date().toISOString());
+				window.history.replaceState({}, '', window.location.pathname);
+			}
 			const purchased = localStorage.getItem('app_purchased') === 'true';
 			setIsPurchased(purchased);
 			setIsLoading(false);
@@ -64,7 +71,7 @@ function App() {
 
 	// Show paywall if not purchased
 	if (!isPurchased) {
-		return <PricingPaywall onPurchaseComplete={handlePurchaseComplete} />;
+		return <LandingPage />;
 	}
 
 	return (
